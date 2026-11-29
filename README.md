@@ -24,7 +24,8 @@ The goal of this repository is to strengthen my programming fundamentals, improv
 - [x] Weather App
 - [x] File Organizer
 - [x] Password Manage
----
+- [x] Encryption Tool
+
 
 ## 📂 Repository Structure
 

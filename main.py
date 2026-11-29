@@ -7,6 +7,8 @@ from modules import expense_tracker
 from modules import weather_app
 from modules import file_organizer
 from modules import password_manager
+from modules import encryption_tool
+
 
 print("==========================")
 print("        PYTHON VAULT")
@@ -54,7 +56,11 @@ elif choice == "8":
 elif choice == "9":
     password_manager.start()
 
-elif choice == "10":
+elif choice =="10":
+    encryption_tool.start()
+
+
+elif choice == "11":
     print("Goodbye!!")
 
 else:
