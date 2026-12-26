@@ -1,19 +1,26 @@
+import os
 import requests
+from dotenv import load_dotenv
 
-API_KEY = "a23babea3c4dd5a64e81fba2c11ea1bd"
+load_dotenv()
+API_KEY = os.getenv("OPENWEATHER_API_KEY")
+
 
 def start():
     print("\n========== WEATHER APP ==========")
 
+    if not API_KEY:
+        print("API key missing. .env file check karo.")
+        return
+
     city = input("Enter your city name: ")
 
-    url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric"
-
-    response = requests.get(url)
+    response = requests.get(
+        "https://api.openweathermap.org/data/2.5/weather",
+        params={"q": city, "appid": API_KEY, "units": "metric"},
+        timeout=10,
+    )
     data = response.json()
-
-
-
 
     if response.status_code == 200:
         print("\nCity:", data["name"])
@@ -22,4 +29,4 @@ def start():
         print("Humidity:", data["main"]["humidity"], "%")
         print("Wind Speed:", data["wind"]["speed"], "m/s")
     else:
-        print("City not found!")
+        print("Error:", response.status_code, data.get("message"))
